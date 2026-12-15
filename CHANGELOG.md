@@ -1,5 +1,14 @@
 # SportiduinoApp Changelog
 
+## v1.7
+
+* Save card punches to CSV file (Android/data/<package_name>/files/Documents/)
+* Notification to enable NFC ([GH-55](https://github.com/sportiduino/sportiduinoapp/issues/55))
+* Sending card reading results to web service ([GH-50](https://github.com/sportiduino/sportiduinoapp/issues/50))
+* UI improvements
+
+[All changes](https://github.com/sportiduino/sportiduinoapp/compare/v1.6...v1.7)
+
 ## v1.6
 
 * Ntag authentication support (BS FW >= v3.11.0)

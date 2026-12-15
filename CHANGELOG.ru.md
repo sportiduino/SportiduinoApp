@@ -1,5 +1,14 @@
 # Список изменений SportiduinoApp
 
+## v1.7
+
+* Сохранение данных с карт в CSV-файл (Android/data/<имя_пакета>/files/Documents/)
+* Уведомление о необходимости включить NFC ([GH-55](https://github.com/sportiduino/sportiduinoapp/issues/55))
+* Отправка данных считанных карт в веб-сервис ([GH-50](https://github.com/sportiduino/sportiduinoapp/issues/50))
+* Улучшения пользовательского интерфейса
+
+[Все изменения](https://github.com/sportiduino/sportiduinoapp/compare/v1.6...v1.7)
+
 ## v1.6
 
 * Поддержка аутентификации NTAG (BS FW >= v3.11.0)
