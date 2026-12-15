@@ -24,10 +24,26 @@
         android:title="@string/card_data_url"
         android:summary="" />
 
-
     <SwitchPreferenceCompat
         android:key="night_mode"
         android:defaultValue="false"
         android:title="@string/night_mode" />
+
+
+    <PreferenceCategory
+        android:title="@string/save_csv_data">
+
+        <SwitchPreferenceCompat
+            android:key="save_participant_cards_csv"
+            android:title="@string/save_punches_to_csv"
+            android:summary="@string/save_csv_summary"
+            android:defaultValue="false" />
+
+        <Preference
+            android:key="csv_save_path"
+            android:title="@string/csv_directory"
+            android:summary="@string/csv_directory_summary"
+            android:selectable="false" />
+    </PreferenceCategory>
 
 </androidx.preference.PreferenceScreen>

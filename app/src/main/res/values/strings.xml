@@ -103,4 +103,9 @@
     <string name="number_0" translatable="false">0</string>
     <string name="card_data_url">URL for sending card data</string>
     <string name="not_specify">not specify</string>
+    <string name="save_csv_data">Save data</string>
+    <string name="save_punches_to_csv">Save punches to CSV</string>
+    <string name="save_csv_summary">Save data from scanned participant cards</string>
+    <string name="csv_directory">Save path</string>
+    <string name="csv_directory_summary">Path to the folder containing CSV files</string>
 </resources>

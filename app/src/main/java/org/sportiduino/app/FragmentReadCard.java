@@ -117,17 +117,23 @@ public class FragmentReadCard extends NfcFragment {
                 parsedData = card.parseData(buffer);
 
                 if (parsedData instanceof ParticipantCard.Data) {
-                    try {
-                        ParticipantCard.Data participantData =
-                                (ParticipantCard.Data) parsedData;
+                    boolean saveCsv = PreferenceManager
+                            .getDefaultSharedPreferences(getContext())
+                            .getBoolean("save_participant_cards_csv", false);
 
-                        ParticipantCardCsvWriter csvWriter =
-                                new ParticipantCardCsvWriter(getContext());
+                    if (saveCsv) {
+                        try {
+                            ParticipantCard.Data participantData =
+                                    (ParticipantCard.Data) parsedData;
 
-                        csvWriter.save(participantData);
-                    } catch (IOException e) {
-                        csvSaveError = e;
-                        Log.e("Sportiduino", "CSV save error", e);
+                            ParticipantCardCsvWriter csvWriter =
+                                    new ParticipantCardCsvWriter(getContext());
+
+                            csvWriter.save(participantData);
+                        } catch (IOException e) {
+                            csvSaveError = e;
+                            Log.e("Sportiduino", "CSV save error", e);
+                        }
                     }
                 }
 

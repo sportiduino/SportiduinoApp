@@ -41,15 +41,7 @@ public class ParticipantCardCsvWriter {
             new SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.US);
 
     public ParticipantCardCsvWriter(Context context) {
-        File baseDir = context.getExternalFilesDir(
-                Environment.DIRECTORY_DOCUMENTS);
-
-        if (baseDir == null) {
-            baseDir = context.getFilesDir();
-        }
-
-        //directory = new File(baseDir, "SportiduinoApp");
-        directory = baseDir;
+        directory = getDirectory(context);
     }
 
     public synchronized void save(ParticipantCard.Data data)
@@ -92,6 +84,13 @@ public class ParticipantCardCsvWriter {
             writer.write(row.toString());
             writer.newLine();
         }
+    }
+
+    public static File getDirectory(Context context) {
+        File directory = context.getExternalFilesDir(
+                Environment.DIRECTORY_DOCUMENTS);
+
+        return directory != null ? directory : context.getFilesDir();
     }
 
     private void appendField(StringBuilder sb, String value) {

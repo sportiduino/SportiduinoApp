@@ -98,4 +98,9 @@
     <string name="button_ntag_auth_key_reset">Сбросить</string>
     <string name="card_data_url">URL-адрес для отправки данных с чипа</string>
     <string name="not_specify">не установлено</string>
+    <string name="save_csv_data">Сохранение данных</string>
+    <string name="save_punches_to_csv">Сохранять отметки в CSV</string>
+    <string name="save_csv_summary">Сохранять данные считанных карточек участников</string>
+    <string name="csv_directory">Папка сохранения</string>
+    <string name="csv_directory_summary">Путь к папке с CSV-файлами</string>
 </resources>

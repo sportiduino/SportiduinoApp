@@ -1,5 +1,6 @@
 package org.sportiduino.app;
 
+import java.io.File;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -9,11 +10,32 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
 
-public class SettingsFragment extends PreferenceFragmentCompat  implements PreferenceManager.OnPreferenceTreeClickListener {
+public class SettingsFragment extends PreferenceFragmentCompat 
+        implements PreferenceManager.OnPreferenceTreeClickListener {
+
+    private static final String KEY_CSV_SAVE_PATH = "csv_save_path";
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.preferences, rootKey);
+        updateCsvPathSummary();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateCsvPathSummary();
+    }
+
+    private void updateCsvPathSummary() {
+        Preference preference = findPreference(KEY_CSV_SAVE_PATH);
+
+        if (preference != null && getContext() != null) {
+            File directory = ParticipantCardCsvWriter.getDirectory(
+                    requireContext());
+
+            preference.setSummary(directory.getAbsolutePath());
+        }
     }
 
     @Override
@@ -35,6 +57,7 @@ public class SettingsFragment extends PreferenceFragmentCompat  implements Prefe
     public void onDisplayPreferenceDialog(@NonNull Preference preference) {
         // Try if the preference is one of our custom Preferences
         DialogFragment dialogFragment = null;
+
         if (preference instanceof PasswordPreference) {
             dialogFragment = PasswordPreferenceDialog.newInstance(preference.getKey());
         } else if (preference instanceof NtagAuthKeyPreference) {
